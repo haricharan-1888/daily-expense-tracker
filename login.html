@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Daily Expense Tracker</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <h1>Daily Expense Tracker</h1>
+        <p class="subtitle">Manage your money smartly</p>
+
+        <div id="registerBox">
+            <h2>Create Account</h2>
+
+            <form id="registerForm">
+                <input type="text" id="registerName"
+                       placeholder="Enter your name" required>
+
+                <input type="email" id="registerEmail"
+                       placeholder="Enter your email" required>
+
+                <input type="password" id="registerPassword"
+                       placeholder="Create password" required minlength="6">
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p>Already registered?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+        </div>
+
+        <div id="loginBox" hidden>
+            <h2>Welcome Back</h2>
+
+            <form id="loginForm">
+                <input type="email" id="loginEmail"
+                       placeholder="Enter your email" required>
+
+                <input type="password" id="loginPassword"
+                       placeholder="Enter password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>Don't have an account?
+                <a href="#" id="showRegister">Register</a>
+            </p>
+        </div>
+
+        <p id="authMessage"></p>
+    </div>
+
+    <script>
+        const registerBox = document.getElementById("registerBox");
+        const loginBox = document.getElementById("loginBox");
+        const authMessage = document.getElementById("authMessage");
+
+        document.getElementById("showLogin").onclick = function(event) {
+            event.preventDefault();
+            registerBox.hidden = true;
+            loginBox.hidden = false;
+            authMessage.textContent = "";
+        };
+
+        document.getElementById("showRegister").onclick = function(event) {
+            event.preventDefault();
+            loginBox.hidden = true;
+            registerBox.hidden = false;
+            authMessage.textContent = "";
+        };
+
+        // Register user
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("registerName").value.trim();
+            const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+            const password = document.getElementById("registerPassword").value;
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            if (users.some(user => user.email === email)) {
+                authMessage.textContent = "Email already registered!";
+                return;
+            }
+
+            users.push({ name, email, password });
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+            authMessage.textContent = "Registration successful! Please login.";
+
+            document.getElementById("registerForm").reset();
+
+            registerBox.hidden = true;
+            loginBox.hidden = false;
+        });
+
+        // Login user
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+
+            const user = users.find(
+                item => item.email === email && item.password === password
+            );
+
+            if (user) {
+                localStorage.setItem("loggedInUser", JSON.stringify(user));
+                window.location.href = "index.html";
+            } else {
+                authMessage.textContent = "Invalid email or password!";
+            }
+        });
+    </script>
+
+</body>
+</html>

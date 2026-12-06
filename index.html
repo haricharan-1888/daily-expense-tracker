@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- LOGIN PROTECTION -->
+    <script>
+        const currentUser = JSON.parse(
+            localStorage.getItem("loggedInUser")
+        );
+
+        if (!currentUser) {
+            window.location.replace("login.html");
+        }
+    </script>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <h1>Daily Expense Tracker</h1>
+
+            <div class="user-info">
+                <span id="welcomeUser"></span>
+                <button id="logoutButton" type="button">Logout</button>
+            </div>
+
+            <p>Manage your daily expenses easily</p>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Monthly Expenses</h3>
+                <h2 id="totalExpense">₹0.00</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Transactions</h3>
+                <h2 id="totalTransactions">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Remaining Budget</h3>
+                <h2 id="remainingBudget">₹2000.00</h2>
+            </div>
+
+        </section>
+
+        <!-- MONTHLY BUDGET -->
+        <section class="budget-section">
+
+            <h2>Set Monthly Budget</h2>
+
+            <input
+                type="number"
+                id="budget"
+                placeholder="Enter monthly budget"
+                min="0"
+                step="0.01"
+            >
+
+            <button type="button" id="saveBudget">
+                Save Budget
+            </button>
+
+        </section>
+
+        <!-- ADD EXPENSE -->
+        <section class="form-section">
+
+            <h2>Add New Expense</h2>
+
+            <form id="expenseForm">
+
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Expense Description"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount (₹)"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+                <button type="submit">
+                    Add Expense
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- CATEGORY ANALYSIS -->
+        <section class="chart-section">
+
+            <h2>Category Analysis</h2>
+
+            <div id="categoryChart">
+                <p>No expenses this month.</p>
+            </div>
+
+        </section>
+
+        <!-- MONTHLY EXPENSE REPORT -->
+        <section class="report-section">
+
+            <h2>Monthly Expense Report</h2>
+
+            <div class="report-card">
+
+                <h3 id="reportMonth">Monthly Report</h3>
+
+                <p>
+                    Total Expenses:
+                    <strong id="reportTotal">₹0.00</strong>
+                </p>
+
+                <p>
+                    Total Transactions:
+                    <strong id="reportTransactions">0</strong>
+                </p>
+
+                <p>
+                    Average Expense:
+                    <strong id="reportAverage">₹0.00</strong>
+                </p>
+
+                <button type="button" id="printReport">
+                    Print Report
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PIE CHART -->
+        <section class="chart-section">
+
+            <h2>Category-Wise Expense Chart</h2>
+
+            <div class="pie-chart-container">
+                <canvas id="expensePieChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- MONTHLY COMPARISON -->
+        <section class="chart-section">
+
+            <h2>Monthly Spending Comparison</h2>
+
+            <div class="pie-chart-container">
+                <canvas id="monthlyExpenseChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- EXPENSE LIST -->
+        <section class="expense-section">
+
+            <h2>Expense History</h2>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="filter-section">
+
+                <input
+                    type="text"
+                    id="searchExpense"
+                    placeholder="Search expense..."
+                >
+
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input
+                    type="date"
+                    id="filterDate"
+                >
+
+                <button type="button" id="clearFilters">
+                    Clear Filters
+                </button>
+
+            </div>
+
+            <!-- EXPORT CSV -->
+            <button type="button" id="exportCSV">
+                Export CSV
+            </button>
+
+            <!-- EXPENSE TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expenseList">
+                    </tbody>
+
+                </table>
+
+                <p id="emptyMessage">
+                    No expenses found.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Daily Expense Tracker | Web Technology Project</p>
+        </footer>
+
+    </div>
+
+    <!-- LOGOUT AND USER INFORMATION -->
+    <script>
+        if (currentUser) {
+
+            document.getElementById("welcomeUser").textContent =
+                "Welcome, " + currentUser.name;
+
+            document.getElementById("logoutButton")
+                .addEventListener("click", function() {
+
+                    localStorage.removeItem("loggedInUser");
+
+                    window.location.href = "login.html";
+                });
+        }
+    </script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- MONTHLY REPORT FUNCTIONS -->
+    <script>
+        function updateMonthlyReport() {
+
+            const currentMonth = new Date()
+                .toISOString()
+                .slice(0, 7);
+
+            const monthlyExpenses = expenses.filter(expense =>
+                expense.date.slice(0, 7) === currentMonth
+            );
+
+            const total = monthlyExpenses.reduce(
+                (sum, expense) =>
+                    sum + Number(expense.amount),
+                0
+            );
+
+            const transactions = monthlyExpenses.length;
+
+            const average = transactions > 0
+                ? total / transactions
+                : 0;
+
+            document.getElementById("reportMonth").textContent =
+                new Date().toLocaleString("en-IN", {
+                    month: "long",
+                    year: "numeric"
+                });
+
+            document.getElementById("reportTotal").textContent =
+                "₹" + total.toFixed(2);
+
+            document.getElementById("reportTransactions").textContent =
+                transactions;
+
+            document.getElementById("reportAverage").textContent =
+                "₹" + average.toFixed(2);
+        }
+
+        document.getElementById("printReport")
+            .addEventListener("click", function() {
+                window.print();
+            });
+
+        updateMonthlyReport();
+    </script>
+
+</body>
+</html>

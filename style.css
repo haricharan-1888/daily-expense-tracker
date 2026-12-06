@@ -1,0 +1,485 @@
+/* =================================
+   GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    background: linear-gradient(135deg, #312e81, #6d28d9);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    box-shadow: 0 4px 15px rgba(49, 46, 129, 0.2);
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* =================================
+   DASHBOARD CARDS
+================================= */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border-bottom: 4px solid #6d28d9;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #6d28d9;
+    font-size: 28px;
+}
+
+/* =================================
+   SECTION DESIGN
+================================= */
+
+.budget-section,
+.expense-section,
+.history-section,
+.chart-section {
+    background: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.budget-section h2,
+.expense-section h2,
+.history-section h2,
+.chart-section h2 {
+    color: #312e81;
+    margin-bottom: 22px;
+    font-size: 23px;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0 18px;
+    border: 1px solid #dbe1ea;
+    border-radius: 9px;
+    font-size: 15px;
+    background: #fafbff;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 5px rgba(124, 58, 237, 0.2);
+}
+
+label {
+    font-weight: 600;
+    color: #334155;
+}
+
+/* =================================
+   BUDGET SECTION
+================================= */
+
+.budget-input {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.budget-input input {
+    margin: 0;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    background: linear-gradient(135deg, #6d28d9, #4338ca);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #312e81;
+    transform: translateY(-2px);
+}
+
+form button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* =================================
+   CATEGORY CHART
+================================= */
+
+.chart-description {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.category-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 100px;
+    align-items: center;
+    gap: 15px;
+}
+
+.chart-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.chart-track {
+    width: 100%;
+    height: 15px;
+    background: #ede9fe;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7c3aed, #4338ca);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.chart-amount {
+    text-align: right;
+    font-weight: bold;
+    color: #6d28d9;
+}
+
+.chart-empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+}
+
+/* =================================
+   CSV EXPORT BUTTON
+================================= */
+
+.export-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+#exportCSV {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 9px;
+}
+
+#exportCSV:hover {
+    background: #065f46;
+}
+
+/* =================================
+   SEARCH AND FILTER
+================================= */
+
+.filter-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 22px;
+    align-items: center;
+}
+
+.filter-section input,
+.filter-section select {
+    margin: 0;
+    min-width: 0;
+}
+
+#clearFilters {
+    background: #64748b;
+    white-space: nowrap;
+}
+
+#clearFilters:hover {
+    background: #334155;
+}
+
+/* =================================
+   EXPENSE TABLE
+================================= */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: #4c1d95;
+    color: white;
+    padding: 16px;
+    text-align: center;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+tbody tr:hover {
+    background: #f5f3ff;
+}
+
+/* =================================
+   DELETE BUTTON
+================================= */
+
+.delete-btn {
+    background: #ef4444;
+    padding: 9px 15px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* =================================
+   EMPTY MESSAGE
+================================= */
+
+#emptyMessage {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px;
+    font-size: 15px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    background: #1e1b4b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-input {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .budget-input button {
+        width: 100%;
+    }
+
+    .filter-section {
+        grid-template-columns: 1fr;
+    }
+
+    #clearFilters {
+        width: 100%;
+    }
+
+    .export-section {
+        justify-content: stretch;
+    }
+
+    #exportCSV {
+        width: 100%;
+    }
+
+    .chart-row {
+        grid-template-columns: 85px 1fr 75px;
+        gap: 8px;
+    }
+
+    .chart-label,
+    .chart-amount {
+        font-size: 12px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .budget-section,
+    .expense-section,
+    .history-section,
+    .chart-section {
+        padding: 20px;
+    }
+}
+/* Monthly Expense Report */
+
+.report-section {
+    margin-top: 25px;
+}
+
+.report-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.report-card h3 {
+    margin-bottom: 15px;
+}
+
+.report-card p {
+    margin: 12px 0;
+}
+
+#reportTotal {
+    color: #219653;
+}
+
+#printReport {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .report-section,
+    .report-section * {
+        visibility: visible;
+    }
+
+    .report-section {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    #printReport {
+        display: none;
+    }
+}
+/* Pie Chart */
+
+.chart-section {
+    margin-top: 25px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pie-chart-container {
+    max-width: 450px;
+    height: 350px;
+    margin: 20px auto;
+}
+/* Monthly Spending Comparison */
+
+.chart-section {
+    margin-top: 25px;
+}
+
+.pie-chart-container {
+    max-width: 600px;
+    height: 350px;
+    margin: 20px auto;
+}
